@@ -1,0 +1,68 @@
+{
+  "_comment": "Lemonade user_models.json template. Demonstrates both HuggingFace cache-resolved models and immutable commit-pinned local_path models.",
+  
+  "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
+    "checkpoint": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF:Qwen3.8-35B-A3B-Q5_K_M.gguf",
+    "recipe": "llamacpp",
+    "suggested": true,
+    "recipe_options": {
+      "ctx_size": 262144,
+      "llamacpp_backend": "rocm",
+      "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+      "merge_args": true
+    }
+  },
+
+  "Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+    "checkpoint": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+    "recipe": "llamacpp",
+    "suggested": true,
+    "recipe_options": {
+      "ctx_size": 131072,
+      "llamacpp_backend": "rocm",
+      "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+      "merge_args": true
+    }
+  },
+
+  "gemma-4-12B-it-qat": {
+    "checkpoints": {
+      "main": "google/gemma-4-12B-it-qat-q4_0-gguf:gemma-4-12b-it-qat-q4_0.gguf",
+      "mmproj": "google/gemma-4-12B-it-qat-q4_0-gguf:mmproj-gemma-4-12b-it-qat-q4_0.gguf"
+    },
+    "recipe": "llamacpp",
+    "suggested": true,
+    "recipe_options": {
+      "ctx_size": 131072,
+      "llamacpp_backend": "rocm",
+      "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+      "merge_args": true
+    }
+  },
+
+  "zai-org_GLM-4.7-Flash-GGUF-Q6_K": {
+    "checkpoint": "bartowski/zai-org_GLM-4.7-Flash-GGUF:Q6_K",
+    "recipe": "llamacpp",
+    "suggested": true,
+    "recipe_options": {
+      "ctx_size": 202752,
+      "llamacpp_backend": "rocm",
+      "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+      "merge_args": true
+    }
+  },
+
+  "pinned-qwen3.8-35b-local": {
+    "_comment": "Example of immutable commit-pinned local_path model. Completely isolates inference from network and resolves directly to snapshot commit hash.",
+    "checkpoint": "C:/Users/Ben Gardiner/.cache/huggingface/hub/models--empero-ai--Qwen3.8-35B-A3B-Distill-GGUF/snapshots/b1f9d1dcc3de8aa867669b0ab919384aeeb9b8d5/Qwen3.8-35B-A3B-Q5_K_M.gguf",
+    "recipe": "llamacpp",
+    "source": "local_path",
+    "suggested": false,
+    "recipe_options": {
+      "ctx_size": 262144,
+      "llamacpp_backend": "rocm",
+      "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+      "merge_args": true
+    }
+  }
+}

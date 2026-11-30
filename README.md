@@ -34,7 +34,8 @@ llm-dotfiles/
 │       ├── docs/
 │       │   ├── hardware-rationales.md        # Detailed Strix Halo unified memory analysis
 │       │   ├── compaction-architecture.md    # Tier-0, token-0 cache preservation, and warm-head swapping
-│       │   └── benchmarking-playbook.md      # Empirical testing methodology for tok/s, TTFT, and cache reuse
+│       │   ├── benchmarking-playbook.md      # Empirical testing methodology for tok/s, TTFT, and cache reuse
+│       │   └── pinned-models.md              # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
 │       ├── scripts/
 │       │   ├── benchmark_throughput.py       # Automated prefill and generation tok/s benchmark
 │       │   ├── benchmark_cache_latency.py    # Cold vs warm-swapped TTFT cache hit evaluation
@@ -178,3 +179,16 @@ vcsh llm-dotfiles status
 vcsh llm-dotfiles commit -am "Update recipe"
 vcsh llm-dotfiles push origin master
 ```
+
+---
+
+## 6. Model Inventory, Commit Pinning & Security Audits
+
+All installed GGUF models are strictly pinned to exact Hugging Face snapshot commits and audited for malicious code execution risks.
+
+- **Pinned Inventory & Audit Specifications**: Consult [`pinned-models.md`](.config/llm/docs/pinned-models.md) for the complete inventory of 21 models, full 40-character commit hashes, snapshot paths, and GGUF-Radar audit results.
+- **Security Auditing (`gguf-radar`)**: All models have been scanned using [`gguf-radar`](https://github.com/BenGardiner/gguf-radar) v0.1.0 to verify zero malicious code execution, zero overlay payload data, zero nonzero slack bytes, and clean Jinja templates (**21 CLEAN, 0 SUSPICIOUS, 0 MALICIOUS**).
+- **Lemonade Model Pinning Strategy**:
+  - *Default Snapshot Isolation*: Models downloaded into `~/.cache/huggingface/hub/models--<org>--<repo>/snapshots/<commit_hash>/` remain pinned to that snapshot during normal inference because Lemonade resolves from the local snapshot directory without re-checking remote APIs.
+  - *Immutable Local Path Pinning*: Models can be permanently locked against upstream remote changes or accidental re-pulls by setting `source: "local_path"` in `~/.config/lemonade/user_models.json` pointing directly to the snapshot GGUF file.
+

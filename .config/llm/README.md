@@ -30,7 +30,8 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
     ├── docs/
     │   ├── hardware-rationales.md    # Strix Halo unified memory dynamics & per-model context allocations
     │   ├── compaction-architecture.md# Tier-0 tool masking, token-0 KV cache preservation & cache warming
-    │   └── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
+    │   ├── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
+    │   └── pinned-models.md          # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
     ├── scripts/
     │   ├── benchmark_throughput.py   # Automated prompt prefill and generation tok/s benchmark
     │   ├── benchmark_cache_latency.py# Cold vs warm-swapped TTFT cache hit evaluation
@@ -82,3 +83,8 @@ python "$HOME\.config\llm\scripts\benchmark_cache_latency.py"
 - **Planner (`Qwen3.8-35B`)**: Runs at **256K context** with `--parallel 2 --kv-unified --cache-ram 16384` allowing Slot 0 for live sessions and Slot 1 for asynchronous compaction head prefilling.
 - **Coder (`Qwen3-Coder-30B`)**: Strictly locked to **128K context** and `--parallel 1` to prevent VRAM allocation crashes.
 - **Co-Residency Rule**: Never run GPU (`llama-server.exe`) and NPU (`flm.exe`) concurrently; verify state with `check_processes.py`.
+
+---
+
+## Model Inventory & Commit Pinning
+For full Hugging Face snapshot commits, GGUF filenames, architectures, payload sizes, and GGUF-Radar audit results across all 21 models, see [`docs/pinned-models.md`](docs/pinned-models.md).
