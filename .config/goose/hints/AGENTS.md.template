@@ -1,0 +1,21 @@
+# Agent Instructions & Project Context Template
+
+## 1. Project Overview & Task Tracking
+Track all tasks in `TASKS.md` with alphanumeric reference designators (`refdes`, e.g. `FEAT-01`, `BUG-02`).
+Every task must have an execution plan authored under `plans/<refdes>.md` before implementation begins.
+
+## 2. Planning Guidance & Plan Lifecycle
+- Consult `plans/AGENTS.md` for plan-authoring standards (RICCE format).
+- Mark plan execution completed by saving a run report to `plans/run-reports/<refdes>.md`.
+- Mark task completed in `TASKS.md` only after the run report is written and verification passes.
+
+## 3. Local LLM Runtime & Memory Constraints
+- **Architect Model (`Qwen3.8-35B`)**: 256K context (`ctx_size: 262144`, `--parallel 2`). Slot 0 handles live session; Slot 1 handles background cache-head warming.
+- **Coder Model (`Qwen3-Coder-30B`)**: Strictly 128K context (`ctx_size: 131072`, `--parallel 1`). Never allocate 256K or multiple slots to avoid OOM crashes.
+- **Scout Model (`gemma-4-12B-it-qat`)**: 128K context for fast repository scans.
+- **Process Mutual Exclusion**: Never run GPU (`llama-server.exe`) and NPU (`flm.exe`) concurrently.
+
+## 4. Execution Rules
+- Use `vim` as the designated editor for interactive editing (`Ctrl+G`).
+- Prefer surgical file modifications over destructive whole-file rewrites.
+- Always execute verification checks after modifying code or configs.

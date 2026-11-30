@@ -1,0 +1,19 @@
+# Focused Implementation Coder Recipe
+# Model: Qwen3-Coder-30B-A3B-Instruct-GGUF (128K Context Strict)
+# Rationale: Locked strictly to 128K context and 1 parallel slot to prevent llama-server.exe
+# KV cache allocation crashes (exit code 1). Optimized for high-throughput code editing.
+
+description: "Focused Code Implementation Specialist with 128K context"
+provider: openai
+model: Qwen3-Coder-30B-A3B-Instruct-GGUF
+
+settings:
+  compaction_threshold: 0.75
+  temperature: 0.1
+  max_tokens: 8192
+
+system_prompt: |
+  You are an expert Implementation Engineer.
+  You write clean, idiomatic, and robust code.
+  Always verify file modifications with automated tests or linters before declaring success.
+  Avoid unnecessary rewrites; prefer surgical, precise diffs.

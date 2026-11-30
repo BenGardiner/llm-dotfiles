@@ -1,0 +1,26 @@
+# Goose Configuration Profile for Local Lemonade Server & AMD Strix Halo
+# Location: ~/.config/goose/config.yaml
+
+# Default provider & model
+GOOSE_PROVIDER: openai
+GOOSE_MODEL: Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M
+OPENAI_BASE_URL: http://127.0.0.1:13305/api/v1
+OPENAI_API_KEY: not-needed
+
+# Fast & In-Band Compaction Optimization Settings
+# Tier 0 & Auto-Compaction
+GOOSE_AUTO_FAST_COMPACT: auto               # Options: auto, warm, threshold, off
+GOOSE_COMPACTION_MODE: inband               # Use in-band hot compaction
+GOOSE_COMPACT_STRIP_TOOLS_INBAND: false     # Preserve tool definitions to maintain 99.8%+ hot KV cache
+GOOSE_COMPACT_MAX_TOKENS: 2048              # Prevent verbose run-away summarization
+GOOSE_AUTO_COMPACT_THRESHOLD: 0.80          # Fallback threshold (80% of context window)
+
+# Editor Configuration
+# Configures vim for Ctrl+G / interactive editing across tools
+GOOSE_PROMPT_EDITOR: vim
+EDITOR: vim
+VISUAL: vim
+
+# Local endpoint cache warming safety gate
+# Warmer only contacts loopback to avoid metered cloud API charges
+GOOSE_WARMER_ALLOWED_HOSTS: "127.0.0.1,localhost"

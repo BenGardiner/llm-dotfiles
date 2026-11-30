@@ -1,0 +1,24 @@
+- name: openai/Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M
+  edit_format: diff
+  extra_params:
+    max_tokens: 8192
+- name: openai/Qwen3-Coder-30B-A3B-Instruct-GGUF
+  edit_format: diff
+  extra_params:
+    max_tokens: 8192
+- name: openai/zai-org_GLM-4.7-Flash-GGUF-Q6_K
+  edit_format: diff
+  extra_params:
+    max_tokens: 8192
+- name: openai/Qwen3.6-35B-A3B-GGUF
+  edit_format: diff
+  extra_params:
+    max_tokens: 8192
+- name: openai/qwen3.8-mtp-27b-FLM
+  edit_format: diff
+  extra_params:
+    max_tokens: 4096
+- name: openai/gemma-4-12B-it-qat
+  edit_format: diff
+  extra_params:
+    max_tokens: 8192

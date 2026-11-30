@@ -1,0 +1,160 @@
+{
+  "builtin.Gemma-3-4b-it-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Gemma-4-E2B-it-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.Gemma-4-E2B-it-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "Gemma-4-E2B-it-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Ministral-3-3B-Instruct-2512-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.K2-Horizon-0.9B-GGUF": {
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.K2-Horizon-3.7B-GGUF": {
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.K2-Horizon-7B-GGUF": {
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Qwen2.5-Coder-7B-Instruct-NPU": {
+    "ctx_size": 32768
+  },
+  "builtin.Qwen3-4B-Hybrid": {
+    "ctx_size": 32768
+  },
+  "builtin.Qwen3-8B-GGUF": {
+    "ctx_size": 32768,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Qwen3-Coder-Next-GGUF": {
+    "ctx_size": 65536,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Qwen3.6-35B-A3B-GGUF": {
+    "ctx_size": 262144,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "builtin.Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
+    "ctx_size": 262144,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "merge_args": true
+  },
+  "user.Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
+    "ctx_size": 262144,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "merge_args": true
+  },
+  "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
+    "ctx_size": 262144,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "merge_args": true
+  },
+  "builtin.Qwen3.8-27B-GGUF": {
+    "ctx_size": 8192,
+    "llamacpp_args": "--reasoning off --spec-type draft-mtp --parallel 1",
+    "merge_args": false
+  },
+  "builtin.qwen3-8b-FLM": {
+    "ctx_size": 65536
+  },
+  "builtin.qwen3.8-mtp-27b-FLM": {
+    "ctx_size": 8192
+  },
+  "builtin.zai-org_GLM-4.7-Flash-GGUF-Q6_K": {
+    "ctx_size": 202752,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.DeepSeek-R1-Distill-Qwen-32B-GGUF-Q4_K_M": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.K2-Horizon-7B-Candor-Uncensored-GGUF-Q4_K_M": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.Qwen2.5-Coder-7B-GGUF": {
+    "ctx_size": 32768,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.Qwen2.5-Coder-7B-Instruct-GGUF": {
+    "ctx_size": 32768,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.Qwen2.5-Coder-7B-Instruct-GGUF-Q4_K_M": {
+    "ctx_size": 32768,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.gemma-4-12B-it-qat": {
+    "ctx_size": 131072,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  },
+  "user.zai-org_GLM-4.7-Flash-GGUF-Q6_K": {
+    "ctx_size": 202752,
+    "llamacpp_backend": "rocm",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
+    "merge_args": true
+  }
+}

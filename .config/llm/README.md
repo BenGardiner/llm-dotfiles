@@ -1,0 +1,84 @@
+# LLM & Agent Dotfiles (`llm-dotfiles`)
+
+This repository manages local LLM runtime profiles, agent orchestration settings (Goose, Aider), hardware-specific performance tuning rationales, and automated benchmarking playbooks for the **AMD Ryzen AI MAX+ 395 (Strix Halo)** unified memory platform.
+
+Managed via `vcsh` as a modular topic dotfile repository with target paths rooted under `~/.config/`.
+
+---
+
+## Repository Structure
+
+```text
+~/.config/
+├── lemonade/
+│   ├── recipe_options.json.template  # Tuned context, slot allocations, and ROCm batch options
+│   ├── setup_lemonade_options.py     # Bi-directional synchronizer for Lemonade recipe and user_models options
+│   └── check_processes.py            # Guardrail preventing GPU (llama-server) and NPU (flm) bus collisions
+├── goose/
+│   ├── config.yaml.example           # Goose agent profile (fast compaction, token preservation, editor: vim)
+│   ├── recipes/
+│   │   ├── architect.yaml            # 256K planning recipe with proactive compaction threshold (0.55)
+│   │   └── coder.yaml                # 128K focused implementation recipe
+│   └── hints/
+│       └── AGENTS.md.template        # Context hint template for agentic project workspaces
+├── aider/
+│   ├── .aider.conf.yml.example       # Aider Lemonade server connection settings and vim editor binding
+│   ├── .aider.model.settings.yml     # Model edit format mappings (whole vs diff)
+│   └── model_metadata.json           # Model token limits and zero-cost local metadata
+└── llm/
+    ├── README.md                     # This file
+    ├── docs/
+    │   ├── hardware-rationales.md    # Strix Halo unified memory dynamics & per-model context allocations
+    │   ├── compaction-architecture.md# Tier-0 tool masking, token-0 KV cache preservation & cache warming
+    │   └── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
+    ├── scripts/
+    │   ├── benchmark_throughput.py   # Automated prompt prefill and generation tok/s benchmark
+    │   ├── benchmark_cache_latency.py# Cold vs warm-swapped TTFT cache hit evaluation
+    │   └── run_aider_bench.py        # Automated test-driven code editing evaluation
+    └── shell/
+        ├── llm_env.ps1               # PowerShell profile loader (Goose, Lemonade, EDITOR=vim)
+        ├── llm_env.sh                # POSIX/Bash equivalent loader
+        └── vcsh.ps1                  # PowerShell helper function for vcsh repository management
+```
+
+---
+
+## Quickstart
+
+### 1. Load Shell Environment
+In PowerShell:
+```powershell
+. "$HOME\.config\llm\shell\llm_env.ps1"
+```
+Or in Bash / Zsh:
+```bash
+source "$HOME/.config/llm/shell/llm_env.sh"
+```
+
+### 2. Synchronize Lemonade Recipes
+Push the tuned 256K/128K contexts and ROCm options into both `recipe_options.json` and `user_models.json`:
+```powershell
+python "$HOME\.config\lemonade\setup_lemonade_options.py"
+```
+
+### 3. Deploy Goose Profile
+Copy the example config into place:
+```powershell
+Copy-Item "$HOME\.config\goose\config.yaml.example" "$HOME\.config\goose\config.yaml"
+```
+
+### 4. Run Hardware & Cache Benchmarks
+Verify throughput and KV cache reuse:
+```powershell
+python "$HOME\.config\llm\scripts\benchmark_throughput.py"
+python "$HOME\.config\llm\scripts\benchmark_cache_latency.py"
+```
+
+---
+
+## Hardware Profile Highlights: AMD Strix Halo
+- **Processor**: AMD Ryzen AI MAX+ 395 (16 Zen 5 cores, 40 Compute Unit RDNA 3.5 iGPU, XDNA 2 NPU).
+- **Unified Memory**: 128 GB LPDDR5X-8000 (256-bit bus, ~256 GB/s bandwidth).
+- **Planner (`Qwen3.8-35B`)**: Runs at **256K context** with `--parallel 2 --kv-unified --cache-ram 16384` allowing Slot 0 for live sessions and Slot 1 for asynchronous compaction head prefilling.
+- **Coder (`Qwen3-Coder-30B`)**: Strictly locked to **128K context** and `--parallel 1` to prevent VRAM allocation crashes.
+- **Co-Residency Rule**: Never run GPU (`llama-server.exe`) and NPU (`flm.exe`) concurrently; verify state with `check_processes.py`.

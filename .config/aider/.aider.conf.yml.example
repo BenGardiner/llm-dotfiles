@@ -1,0 +1,23 @@
+# Aider Configuration for Local Lemonade Server
+# Location: ~/.config/aider/.aider.conf.yml or ~/.aider.conf.yml
+
+openai-api-base: "http://127.0.0.1:13305/api/v1"
+openai-api-key: "not-needed"
+
+# Primary local model (from /api/v1/models)
+model: "openai/Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
+
+# Model metadata with 0 costs and true context windows
+model-metadata-file: "~/.config/aider/model_metadata.json"
+model-settings-file: "~/.config/aider/.aider.model.settings.yml"
+
+# Explicit editor binding
+editor: "vim"
+
+# Streaming & timeout
+stream: true
+timeout: 180
+
+# Git integration
+auto-commits: false
+dirty-commits: false

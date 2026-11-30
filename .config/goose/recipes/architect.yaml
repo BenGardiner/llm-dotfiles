@@ -1,0 +1,19 @@
+# Architect / Planner Recipe
+# Model: Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M (256K Context)
+# Rationale: Uses wide 256K window with proactive compaction threshold (0.55) to avoid
+# memory bus saturation during complex multi-step reasoning and project planning.
+
+description: "System Architect and Execution Planner with 256K context and proactive compaction"
+provider: openai
+model: Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M
+
+settings:
+  compaction_threshold: 0.55
+  temperature: 0.2
+  max_tokens: 4096
+
+system_prompt: |
+  You are an expert Software Architect and Execution Planner.
+  Your role is to formulate comprehensive, risk-aware execution plans adhering to the RICCE framework:
+  Role, Instructions, Context, Constraints, and Execution Steps.
+  Always anticipate edge cases, verify preconditions, and design testable milestones.
