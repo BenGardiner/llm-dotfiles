@@ -28,14 +28,16 @@ llm-dotfiles/
 │   ├── aider/
 │   │   ├── .aider.conf.yml.example           # Aider Lemonade connection settings and vim editor binding
 │   │   ├── .aider.model.settings.yml         # Model edit format mappings (whole vs diff)
-│   │   └── model_metadata.json               # Zero-cost local metadata and context token limits
+│   │   ├── model_metadata.json               # Zero-cost local metadata and context token limits
+│   │   └── POWERSHELL_GUIDE.md               # PowerShell command execution reference loaded via read: [...]
 │   └── llm/
 │       ├── README.md                         # Internal package overview
 │       ├── docs/
 │       │   ├── hardware-rationales.md        # Detailed Strix Halo unified memory analysis
 │       │   ├── compaction-architecture.md    # Tier-0, token-0 cache preservation, and warm-head swapping
 │       │   ├── benchmarking-playbook.md      # Empirical testing methodology for tok/s, TTFT, and cache reuse
-│       │   └── pinned-models.md              # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+│       │   ├── pinned-models.md              # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+│       │   └── powershell-execution-guardrails.md # First-try command execution rules & empirical failure taxonomy
 │       ├── templates/
 │       │   ├── README.md                     # Chat template catalog, override guide, and customization recipes
 │       │   └── *.jinja                       # 15 extracted, pristine Jinja2 chat templates for drop-in overrides

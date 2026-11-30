@@ -24,14 +24,16 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
 ├── aider/
 │   ├── .aider.conf.yml.example       # Aider Lemonade server connection settings and vim editor binding
 │   ├── .aider.model.settings.yml     # Model edit format mappings (whole vs diff)
-│   └── model_metadata.json           # Model token limits and zero-cost local metadata
+│   ├── model_metadata.json           # Model token limits and zero-cost local metadata
+│   └── POWERSHELL_GUIDE.md           # PowerShell command execution reference loaded via read: [...]
 └── llm/
     ├── README.md                     # This file
     ├── docs/
     │   ├── hardware-rationales.md    # Strix Halo unified memory dynamics & per-model context allocations
     │   ├── compaction-architecture.md# Tier-0 tool masking, token-0 KV cache preservation & cache warming
     │   ├── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
-    │   └── pinned-models.md          # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+    │   ├── pinned-models.md          # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+    │   └── powershell-execution-guardrails.md # First-try command execution rules & empirical failure taxonomy
     ├── templates/
     │   ├── README.md                 # Chat template catalog, override guide, and customization recipes
     │   └── *.jinja                   # 15 extracted, pristine Jinja2 chat templates for drop-in overrides

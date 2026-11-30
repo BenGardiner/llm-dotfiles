@@ -19,3 +19,14 @@ Every task must have an execution plan authored under `plans/<refdes>.md` before
 - Use `vim` as the designated editor for interactive editing (`Ctrl+G`).
 - Prefer surgical file modifications over destructive whole-file rewrites.
 - Always execute verification checks after modifying code or configs.
+
+## 5. Windows PowerShell & First-Try Command Execution Guardrails
+To prevent command execution failures on Windows PowerShell:
+- **Path Quoting**: Always wrap paths with spaces in double quotes: `& "C:\Users\Ben Gardiner\..."`.
+- **Forward Slashes**: Always use forward slashes `/` in path arguments (e.g. `tests/test_model.py`) to prevent `\f` (form-feed) or `\t` escape sequence corruption.
+- **Environment Variables**: Always use PowerShell syntax `$env:VAR="val"; cmd`, never POSIX `VAR=val cmd`.
+- **Ripgrep (`rg`) Alternation**: In ripgrep, `|` is alternation. Never escape it as `\|` (which matches a literal pipe). Always quote the pattern: `rg "patternA|patternB" path/`.
+- **Pipeline Cmdlets**: Never hallucinate non-existent cmdlets (`Get-Lines`, `Get-Line`, `Take`) or Linux utilities (`head`, `tail`, `grep`, `wc`, `sed`, `awk`). Use `... | Select-Object -First N` or `Get-Content <file> -Head N`.
+- **Scratch Scripts**: Write Python verification logic to `scratch/<name>.py` rather than complex inline `python -c "..."` one-liners.
+- **CLI Flag Grounding**: Never guess CLI flags; run `<command> --help` first to verify argument names.
+

@@ -21,3 +21,7 @@ timeout: 180
 # Git integration
 auto-commits: false
 dirty-commits: false
+
+# System-wide reference instructions
+read:
+  - "~/.config/aider/POWERSHELL_GUIDE.md"
