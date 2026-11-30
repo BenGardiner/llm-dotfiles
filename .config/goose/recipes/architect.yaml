@@ -48,10 +48,12 @@ instructions: |
     - **You do NOT have `read_image` enabled in `goose-arch`** (to keep context clean and avoid hallucinated image calls on source code).
     - **For selectable digital PDFs**, always extract text directly in shell first (0 GPU tokens):
       `python -c "import pypdf; r=pypdf.PdfReader('path.pdf'); print('\n'.join(p.extract_text() for p in r.pages))"`
-    - **For scanned PDFs, page images, diagrams, receipts, or screenshots**, delegate directly to `vision-ocr`:
-      * `vision-ocr` runs `gemma-4-12B-it-qat` with SigLIP vision and has `read_image` enabled.
-      * Pass the relative image path (or PDF path to render and transcribe):
-        `delegate(source="vision-ocr", model="gemma-4-12B-it-qat", instructions="Transcribe scanned pages in [path] verbatim. Preserve all tables as Markdown tables and output to docs/transcription.md.", working_dir=".")`
+    - **For scanned PDFs (image-based)**:
+      * FIRST render the PDF pages to PNG images directly in shell (takes 0.2s, 0 GPU tokens):
+        `python -c "import pypdfium2; doc=pypdfium2.PdfDocument('path/doc.pdf'); [p.render(scale=2).to_pil().save(f'scratch/page_{i}.png') for i, p in enumerate(doc)]"`
+      * THEN delegate the rendered image(s) to `vision-ocr`:
+        `delegate(source="vision-ocr", model="gemma-4-12B-it-qat", instructions="Transcribe scratch/page_0.png verbatim. Preserve all tables as Markdown tables.", working_dir=".")`
+      * This ensures `vision-ocr` immediately calls `read_image` on Turn 1 and never hits turn exhaustion.
 
   ### DIRECT CODE GREPPING VS SCOUT DELEGATION:
   - **DIRECT CODE GREPPING WITH `rg` (ENCOURAGED FOR FOCUSED QUERIES)**:
@@ -137,12 +139,12 @@ instructions: |
      - Model: gemma-4-12B-it-qat (with SigLIP vision projector and `read_image` enabled).
      - When to invoke:
        * Transcribing scanned PDFs, page images, diagrams, receipts, or screenshots into structured Markdown.
-       * For digital text PDFs, extract text directly in shell with Python (pypdf/fitz) first (0 GPU tokens).
-       * For scanned/rasterized PDFs or image diagrams, delegate to vision-ocr:
+       * For digital text PDFs, extract text directly in shell with Python (pypdf) first (0 GPU tokens).
+       * For scanned/rasterized PDFs, render to PNG first via `pypdfium2`, then delegate image to vision-ocr:
          delegate(
              source="vision-ocr",
              model="gemma-4-12B-it-qat",
-             instructions="Transcribe the document page images in [path] verbatim. Reconstruct tables in GitHub-flavored Markdown and output to [dest.md].",
+             instructions="Transcribe the document page image in [scratch/page_0.png] verbatim. Reconstruct tables in GitHub-flavored Markdown.",
              working_dir="."
          )
 
