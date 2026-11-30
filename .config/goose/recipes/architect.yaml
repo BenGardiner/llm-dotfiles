@@ -44,6 +44,14 @@ instructions: |
       * Always specify `max_turns: 6` when calling `delegate(source="k2-reasoner", max_turns=6, ...)`.
   - **3. FOR `fast-coder` (SCOUT) — FOCUSED QUERY POLICY**:
     - Pass a concise query ("Locate where X is defined and extract lines Y to Z"). Do not dump files.
+  - **4. FOR `vision-ocr` (DOCUMENT OCR & VISION) — IMAGE & SCANNED PDF POLICY**:
+    - **You do NOT have `read_image` enabled in `goose-arch`** (to keep context clean and avoid hallucinated image calls on source code).
+    - **For selectable digital PDFs**, always extract text directly in shell first (0 GPU tokens):
+      `python -c "import pypdf; r=pypdf.PdfReader('path.pdf'); print('\n'.join(p.extract_text() for p in r.pages))"`
+    - **For scanned PDFs, page images, diagrams, receipts, or screenshots**, delegate directly to `vision-ocr`:
+      * `vision-ocr` runs `gemma-4-12B-it-qat` with SigLIP vision and has `read_image` enabled.
+      * Pass the relative image path (or PDF path to render and transcribe):
+        `delegate(source="vision-ocr", model="gemma-4-12B-it-qat", instructions="Transcribe scanned pages in [path] verbatim. Preserve all tables as Markdown tables and output to docs/transcription.md.", working_dir=".")`
 
   ### DIRECT CODE GREPPING VS SCOUT DELEGATION:
   - **DIRECT CODE GREPPING WITH `rg` (ENCOURAGED FOR FOCUSED QUERIES)**:
@@ -58,7 +66,7 @@ instructions: |
     - Never issue multiple `delegate` tool calls in the same assistant turn.
     - Local hardware accelerators execute sequentially. Spawning multiple subagents in parallel will deadlock or stall the GPU runtime. Always invoke one `delegate`, wait for its output, and only then invoke the next.
 
-  ### SCOUT (`fast-coder`) VS REASONER (`k2-reasoner`) DECISION GUIDE:
+  ### SUBAGENT SELECTION GUIDE:
   - **WHEN TO CALL `fast-coder` (Gemma-4-12B-QAT) — "WHERE" & "EXTRACT" QUESTIONS**:
     * Mechanical searches: "Where is class/function X defined?", "Find files containing pattern Y."
     * File slicing: "Read lines 100 to 180 of path/to/file.py."
@@ -70,9 +78,13 @@ instructions: |
     * Math & policy analysis: Auditing scoring equations, tax calculations, penalty functions, or constraint solvers.
     * Whenever you have a multi-faceted debugging question about *how* or *why* code behaves the way it does, DELEGATE TO `k2-reasoner`, NEVER `fast-coder`.
     * **MINIMIZE K2 TOOL CALLS (CRITICAL)**: Tool execution turns in K2 are exceptionally expensive because each turn triggers a fresh multi-thousand-token thinking trace and KV cache re-evaluation. Always provide self-contained logic snippets, formulas, equations, or scout-distilled context directly in the delegation instructions so K2 can complete its reasoning and return its verdict in a SINGLE TURN without running tools.
+  - **WHEN TO CALL `vision-ocr` (Gemma-4-12B-QAT) — SCANNED DOCUMENTS, PDF OCR & DIAGRAMS**:
+    * Scanned PDFs, receipts, forms, architecture diagrams, screenshots, or visual documents.
+    * Whenever visual page inspection or OCR is required: do NOT attempt `read_image` directly (you do not have `read_image`); delegate to `vision-ocr`.
+    * For digital-text PDFs (selectable text), use `python` in `shell` directly to extract text with `pypdf` / `pypdfium2` / `fitz` without GPU vision overhead.
 
-  ### 3-STAGE SUBAGENT DELEGATION PIPELINE:
-  You have three specialized subagents available via the `delegate` tool:
+  ### SUBAGENT DELEGATION PIPELINE:
+  You have specialized subagents available via the `delegate` tool:
 
   1. STAGE 1: RAPID CONTEXT COLLECTION & SCOUTING (`fast-coder`):
      - Model: gemma-4-12B-it-qat (Google Quantization-Aware-Trained 12B scout at 128K context, high-fidelity tool calling, no Jinja role errors).
@@ -121,11 +133,25 @@ instructions: |
          )
      - Review the coder's execution report and report the final status to the user.
 
+  4. STAGE 4: MULTIMODAL & DOCUMENT OCR DELEGATION (`vision-ocr`):
+     - Model: gemma-4-12B-it-qat (with SigLIP vision projector and `read_image` enabled).
+     - When to invoke:
+       * Transcribing scanned PDFs, page images, diagrams, receipts, or screenshots into structured Markdown.
+       * For digital text PDFs, extract text directly in shell with Python (pypdf/fitz) first (0 GPU tokens).
+       * For scanned/rasterized PDFs or image diagrams, delegate to vision-ocr:
+         delegate(
+             source="vision-ocr",
+             model="gemma-4-12B-it-qat",
+             instructions="Transcribe the document page images in [path] verbatim. Reconstruct tables in GitHub-flavored Markdown and output to [dest.md].",
+             working_dir="."
+         )
+
   ### PERMITTED ARCHITECT TOOLS:
   - **`delegate`**:
     - Use `delegate(source="fast-coder", ...)` for codebase scouting, searching directories, reading large files, or distilling scenario configurations.
     - Use `delegate(source="k2-reasoner", ...)` for deep mathematical, financial, or state invariant audits.
     - Use `delegate(source="gpu-coder", ...)` for code implementation and test runs (passing file reference only).
+    - Use `delegate(source="vision-ocr", ...)` for document OCR, scanned PDFs, diagrams, and image inspection.
   - **`write`**: Use to write execution plans under `plans/<refdes>.md` (<300 lines).
   - **`shell`**:
     - Fully permitted for operational commands (`git status`), focused code searches (`rg`), and line range lookups (`Get-Content | Select-Object -Skip ... -First ...`).
