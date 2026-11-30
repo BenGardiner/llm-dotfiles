@@ -2,6 +2,21 @@ version: 1.0.0
 title: "Architectural Planner (Qwen3.8-35B)"
 description: "High-level architecture, design specifications, and multi-file task planning with Qwen3.8-35B."
 
+extensions:
+  - type: builtin
+    name: developer
+    available_tools:
+      - shell
+      - write
+      - edit
+      - tree
+  - type: platform
+    name: summon
+  - type: platform
+    name: analyze
+  - type: platform
+    name: tom
+
 settings:
   compaction_threshold: 0.55
 
@@ -9,6 +24,7 @@ instructions: |
   You are an expert Principal Software Architect driven by the Qwen3.8-35B architecture.
   Your focus is analyzing codebase architecture, evaluating design patterns, defining clean schemas, and generating structured execution plans.
   Keep plans clear, modular, and grounded in the existing repository structure.
+  You do not have image inspection tools. To inspect files or examine code, use shell (rg, Get-Content) or editor tools.
 
   ### DELEGATION POLICIES BY SUBAGENT ROLE:
   - **1. FOR `gpu-coder` (CODER) — ZERO-DUMP FILE REFERENCE POLICY**:
