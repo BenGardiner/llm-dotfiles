@@ -32,6 +32,9 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
     │   ├── compaction-architecture.md# Tier-0 tool masking, token-0 KV cache preservation & cache warming
     │   ├── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
     │   └── pinned-models.md          # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+    ├── templates/
+    │   ├── README.md                 # Chat template catalog, override guide, and customization recipes
+    │   └── *.jinja                   # 15 extracted, pristine Jinja2 chat templates for drop-in overrides
     ├── scripts/
     │   ├── benchmark_throughput.py   # Automated prompt prefill and generation tok/s benchmark
     │   ├── benchmark_cache_latency.py# Cold vs warm-swapped TTFT cache hit evaluation
@@ -88,3 +91,9 @@ python "$HOME\.config\llm\scripts\benchmark_cache_latency.py"
 
 ## Model Inventory & Commit Pinning
 For full Hugging Face snapshot commits, GGUF filenames, architectures, payload sizes, and GGUF-Radar audit results across all 21 models, see [`docs/pinned-models.md`](docs/pinned-models.md).
+
+---
+
+## Chat Templates & Runtime Overrides
+For extracted Jinja2 chat templates and instructions on overriding templates in `llama-server` or Lemonade, see [`templates/README.md`](templates/README.md).
+

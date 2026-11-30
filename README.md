@@ -36,6 +36,9 @@ llm-dotfiles/
 │       │   ├── compaction-architecture.md    # Tier-0, token-0 cache preservation, and warm-head swapping
 │       │   ├── benchmarking-playbook.md      # Empirical testing methodology for tok/s, TTFT, and cache reuse
 │       │   └── pinned-models.md              # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
+│       ├── templates/
+│       │   ├── README.md                     # Chat template catalog, override guide, and customization recipes
+│       │   └── *.jinja                       # 15 extracted, pristine Jinja2 chat templates for drop-in overrides
 │       ├── scripts/
 │       │   ├── benchmark_throughput.py       # Automated prefill and generation tok/s benchmark
 │       │   ├── benchmark_cache_latency.py    # Cold vs warm-swapped TTFT cache hit evaluation
@@ -191,4 +194,17 @@ All installed GGUF models are strictly pinned to exact Hugging Face snapshot com
 - **Lemonade Model Pinning Strategy**:
   - *Default Snapshot Isolation*: Models downloaded into `~/.cache/huggingface/hub/models--<org>--<repo>/snapshots/<commit_hash>/` remain pinned to that snapshot during normal inference because Lemonade resolves from the local snapshot directory without re-checking remote APIs.
   - *Immutable Local Path Pinning*: Models can be permanently locked against upstream remote changes or accidental re-pulls by setting `source: "local_path"` in `~/.config/lemonade/user_models.json` pointing directly to the snapshot GGUF file.
+
+---
+
+## 7. Chat Templates & Runtime Overrides
+
+Embedded Jinja2 chat templates extracted directly from local GGUF models are archived under [`.config/llm/templates/`](.config/llm/templates/).
+
+- **Template Catalog & Override Guide**: Refer to [`.config/llm/templates/README.md`](.config/llm/templates/README.md) for individual template specifications, SHA-256 checksums, tool-calling markers, and reasoning flags.
+- **Runtime Overrides**:
+  - *llama-server*: Pass `--chat-template-file <path-to-.jinja>` to override default tokenizer formatting.
+  - *Lemonade*: Configure `llamacpp_args: "--chat-template-file ..."` in `recipe_options.json` or `user_models.json`.
+  - *Thinking Suppression*: Customize templates to turn off `<think>` token generation during context compaction or tool evaluation.
+
 
