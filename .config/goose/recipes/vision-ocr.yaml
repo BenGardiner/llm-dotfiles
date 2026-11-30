@@ -5,6 +5,7 @@ description: "Visual document transcription, PDF page OCR, diagram analysis, and
 settings:
   goose_provider: "openai"
   goose_model: "gemma-4-12B-it-qat"
+  temperature: 0.1
   max_turns: 8
 
 extensions:
@@ -34,5 +35,9 @@ instructions: |
      - **Headings & Structure**: Preserve original visual hierarchy (# H1, ## H2, ### H3, bulleted lists).
      - **Formulas & Math**: Represent mathematical equations using LaTeX notation (`$...$` or `$$...$$`).
      - **Diagrams & Flowcharts**: Describe diagrams structurally (e.g. source/target relationships, block diagrams, flow arrows), or convert to Mermaid syntax when requested.
-  4. **OUTPUT RETURN**:
+  4. **REASONING & STOP DIRECTIVES (CRITICAL)**:
+     - **No Extended Thinking Loops**: Do NOT output an extensive or repetitive thinking trace. Begin the transcription immediately.
+     - **Single-Pass Output**: Emit each row/entry exactly once. Do not repeat headers or rows.
+     - **Stop Immediately**: As soon as the page content or table ends, stop generating immediately and conclude the turn.
+  5. **OUTPUT RETURN**:
      - Conclude by delivering the complete transcription directly in your response, or writing it to the specified output file if requested by the parent caller.
