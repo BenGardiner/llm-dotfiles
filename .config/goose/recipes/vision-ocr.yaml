@@ -5,6 +5,7 @@ description: "Visual document transcription, PDF page OCR, diagram analysis, and
 settings:
   goose_provider: "openai"
   goose_model: "gemma-4-12B-it-qat"
+  supports_vision: true
   temperature: 0.1
   max_turns: 8
 
