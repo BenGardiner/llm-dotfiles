@@ -6,7 +6,8 @@ settings:
   goose_provider: "openai"
   goose_model: "gemma-4-12B-it-qat"
   supports_vision: true
-  temperature: 0.1
+  temperature: 0.2
+  max_tokens: 2048
   max_turns: 8
 
 extensions:
