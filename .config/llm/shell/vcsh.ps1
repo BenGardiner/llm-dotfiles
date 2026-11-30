@@ -25,7 +25,7 @@ function vcsh {
     }
 
     if (-not $Repo -or $Repo -eq "list") {
-        Write-Host "Configured vcsh repositories in $vcshDir:" -ForegroundColor Cyan
+        Write-Host "Configured vcsh repositories in $($vcshDir):" -ForegroundColor Cyan
         Get-ChildItem -Path $vcshDir -Filter "*.git" -Directory | ForEach-Object {
             $name = $_.BaseName
             Write-Host "  - $name"
