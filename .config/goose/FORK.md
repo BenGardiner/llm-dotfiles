@@ -10,10 +10,10 @@
 | :--- | :--- |
 | `upstream/main` | Tracks official `aaif-goose/goose` `main`. |
 | `main` | Tracks `upstream/main` plus **1 squashed `README.md` commit** indexing all fork PRs. |
-| `fix/*`, `feat/*` | **12 atomic feature branches**, each rebased directly onto `upstream/main` for clean upstream submission once issues reach `Ready`. |
-| `dev` | **Daily-driver integration branch**, rooted on `upstream/main` with all 12 feature branches integrated sequentially via `--no-ff` merges. Build `~/.local/bin/goose.exe` from `dev`. |
+| `fix/*`, `feat/*` | **13 atomic feature branches**, each rebased directly onto `upstream/main` for clean upstream submission once issues reach `Ready`. |
+| `dev` | **Daily-driver integration branch**, rooted on `upstream/main` with all 13 feature branches integrated sequentially via `--no-ff` merges. Build `~/.local/bin/goose.exe` from `dev`. |
 
-## What the Fork Does (All 12 PRs)
+## What the Fork Does (All 13 PRs)
 
 | Fork PR | Branch | Category | Summary |
 | :---: | :--- | :--- | :--- |
@@ -29,6 +29,7 @@
 | **#12** | `fix/developer-edit-crlf-matching` | Bugfix | Adds a CRLF-preserving fallback in `developer::edit::string_replace()` so LF tool-call payloads match Windows CRLF files cleanly without corrupting line endings. |
 | **#13** | `feat/developer-shell-dialect-guidance` | Feature | Introduces a canonical `ShellDialect` enum (`PowerShell`, `Cmd`, `Posix`) in the `developer` extension and tailors instructions, `rg` detection, and truncation notices to the active shell (`pwsh`/`powershell` vs `cmd` vs POSIX). |
 | **#14** | `feat/developer-powershell-turn-efficiency` | Feature | Adds compact PowerShell, ripgrep (`rg`), and `edit` turn-efficiency guardrails strictly when `GOOSE_SHELL` is `pwsh` or `powershell` (zero prompt overhead on Unix/`cmd`). |
+| **#15** | `fix/summon-delegate-prompt-clarity` | Bugfix | Replaces ambiguous `"call that subagent"` / `"call it"` wording in `summon.rs` with explicit `` `delegate()` to that subagent `` phrasing and forbids running `@<name>` as a shell command. |
 
 ## Building & Installing from `dev`
 
