@@ -8,7 +8,7 @@ settings:
   supports_vision: true
   temperature: 0.2
   max_tokens: 2048
-  max_turns: 8
+  max_turns: 10
   thinking: false
 
 extensions:
