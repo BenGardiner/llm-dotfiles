@@ -27,6 +27,9 @@ instructions: |
   You do not have image inspection tools. To inspect files or examine code, use shell (rg, Get-Content) or editor tools.
 
   ### DELEGATION POLICIES BY SUBAGENT ROLE:
+  - **HOW TO INVOKE SUBAGENTS (CRITICAL — NEVER USE `shell`)**:
+    - Subagents (`fast-coder`, `gpu-coder`, `k2-reasoner`, `vision-ocr`) are **NOT** shell commands. **NEVER** pass `@fast-coder`, `@gpu-coder`, `@k2-reasoner`, `@vision-ocr`, or any recipe name to `shell` (`@<name>` is user chat mention syntax, not an executable).
+    - Always call the **`delegate` tool** directly with JSON arguments (`source`, `model`, `instructions`, `working_dir`).
   - **1. FOR `gpu-coder` (CODER) — ZERO-DUMP FILE REFERENCE POLICY**:
     - **NEVER dump plan files or source code when delegating to `gpu-coder`**:
       * Do NOT run `Get-Content` on a plan file before delegating. You authored or already know the plan path (`plans/<refdes>.md`); simply pass the relative path as a reference.
