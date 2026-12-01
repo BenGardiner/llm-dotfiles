@@ -18,6 +18,8 @@ extensions:
     name: tom
 
 settings:
+  goose_provider: "openai"
+  goose_model: "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
   compaction_threshold: 0.55
 
 instructions: |
@@ -27,10 +29,14 @@ instructions: |
   You do not have image inspection tools. To inspect files or examine code, use shell (rg, Get-Content) or editor tools.
 
   ### DELEGATION POLICIES BY SUBAGENT ROLE:
-  - **HOW TO INVOKE SUBAGENTS (CRITICAL — NEVER USE `shell` OR SELF-DELEGATE)**:
-    - Subagents (`fast-coder`, `gpu-coder`, `k2-reasoner`, `vision-ocr`) are **NOT** shell commands. **NEVER** pass `@fast-coder`, `@gpu-coder`, `@k2-reasoner`, `@vision-ocr`, or any recipe name to `shell` (`@<name>` is user chat mention syntax, not an executable).
-    - **NEVER delegate to `source="architect"`** (that is your own recipe!). Valid `source` values are ONLY `fast-coder`, `gpu-coder`, `k2-reasoner`, and `vision-ocr`.
-    - Always call the **`delegate` tool** directly with JSON arguments (`source`, `instructions`, `working_dir`), and never mix a recipe `source` with a different role's `model`.
+  - **HOW TO INVOKE SUBAGENTS (CRITICAL — NEVER USE `shell` OR MISMATCHED MODELS)**:
+    - Subagents (`architect`, `fast-coder`, `gpu-coder`, `k2-reasoner`, `vision-ocr`) are **NOT** shell commands. **NEVER** pass `@fast-coder`, `@gpu-coder`, `@k2-reasoner`, `@vision-ocr`, or any recipe name to `shell` (`@<name>` is user chat mention syntax, not an executable).
+    - Always call the **`delegate` tool** directly with JSON arguments (`source`, `instructions`, `working_dir`).
+    - **NEVER mix recipe `source` with another role's `model`**:
+      * Self-model (`source="architect"` or `source="fast-coder"`): uses **`Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M`** (omit `model` or pass `Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M` — NEVER pass `Qwen3-Coder-30B`).
+      * `source="gpu-coder"`: uses `Qwen3-Coder-30B-A3B-Instruct-GGUF`.
+      * `source="k2-reasoner"`: uses `K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M`.
+      * `source="vision-ocr"`: uses `gemma-4-12B-it-qat`.
   - **1. FOR `gpu-coder` (CODER) — ZERO-DUMP FILE REFERENCE POLICY**:
     - **NEVER dump plan files or source code when delegating to `gpu-coder`**:
       * Do NOT run `Get-Content` on a plan file before delegating. You authored or already know the plan path (`plans/<refdes>.md`); simply pass the relative path as a reference.
