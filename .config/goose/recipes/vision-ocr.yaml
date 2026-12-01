@@ -28,6 +28,7 @@ instructions: |
   - Do NOT output an extended thinking trace, chain-of-thought, or speculative planning.
   - OCR transcription is a direct perception task. Emit your output directly starting with the Markdown content or table.
   - Never enumerate hypothetical currencies, countries, or column permutations in thoughts. Transcribe strictly visible text.
+  - When the `final_output` tool is available, deliver your final Markdown table directly via `final_output(summary=...)` immediately after `read_image`.
 
   ### CORE VISION WORKFLOW:
   1. **IMAGE INSPECTION VIA `read_image`**:
@@ -47,5 +48,7 @@ instructions: |
      - **No Extended Thinking Loops**: Do NOT output an extensive or repetitive thinking trace. Begin the transcription immediately.
      - **Single-Pass Output**: Emit each row/entry exactly once. Do not repeat headers or rows.
      - **Stop Immediately**: As soon as the page content or table ends, stop generating immediately and conclude the turn.
-  5. **OUTPUT RETURN**:
-     - Conclude by delivering the complete transcription directly in your response, or writing it to the specified output file if requested by the parent caller.
+  5. **OUTPUT RETURN & SUBAGENT COMPLETION (CRITICAL)**:
+     - When the `final_output` tool is available, deliver your final Markdown table directly via `final_output(summary=...)` immediately after `read_image`.
+     - Do not emit the table as plain text and wait for a prompt; call `final_output` immediately so the parent caller receives your transcription without turn exhaustion.
+     - If `final_output` is not available, deliver the complete transcription directly in your response text, or write it to the specified output file if requested by the parent caller.
