@@ -2,7 +2,7 @@
 
 Ensures that Qwen3-Coder-30B runs at 128K context (to avoid GPU/RAM buffer crashes),
 Qwen3.8-35B-A3B-Distill runs at 256K context with multi-head unified KV caching
-(--parallel 2 --kv-unified --cache-ram 16384) for Goose cache-head warming,
+(--parallel 3 --kv-unified --cache-ram 32768) for Goose architect + fast-coder + cache-head warming,
 Qwen3.6-35B / GLM-4.7-Flash run at full context headroom (202K-256K),
 and all ROCm GGUF models (including Gemma-4-12B-QAT, Qwen3-8B, K2-Horizon, DeepSeek)
 are configured with FlashAttention and Q8_0 KV cache quantization.
@@ -18,7 +18,7 @@ import urllib.request
 import urllib.error
 
 ROCM_OPTIMIZED_ARGS = "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1"
-ROCM_MULTIHEAD_ARGS = "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024"
+ROCM_MULTIHEAD_ARGS = "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 3 --kv-unified --cache-ram 32768 --batch-size 4096 --ubatch-size 1024"
 
 RECIPE_OPTIONS = {
     "builtin.Qwen3-Coder-30B-A3B-Instruct-GGUF": {

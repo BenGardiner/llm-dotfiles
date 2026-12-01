@@ -77,19 +77,19 @@
   "builtin.Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
     "ctx_size": 262144,
     "llamacpp_backend": "rocm",
-    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 3 --kv-unified --cache-ram 32768 --batch-size 4096 --ubatch-size 1024",
     "merge_args": true
   },
   "user.Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
     "ctx_size": 262144,
     "llamacpp_backend": "rocm",
-    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 3 --kv-unified --cache-ram 32768 --batch-size 4096 --ubatch-size 1024",
     "merge_args": true
   },
   "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M": {
     "ctx_size": 262144,
     "llamacpp_backend": "rocm",
-    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 2 --kv-unified --cache-ram 16384 --batch-size 4096 --ubatch-size 1024",
+    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 3 --kv-unified --cache-ram 32768 --batch-size 4096 --ubatch-size 1024",
     "merge_args": true
   },
   "builtin.Qwen3.8-27B-GGUF": {
