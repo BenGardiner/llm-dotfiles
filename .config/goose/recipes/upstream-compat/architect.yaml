@@ -32,11 +32,7 @@ instructions: |
   - **HOW TO INVOKE SUBAGENTS (CRITICAL — NEVER USE `shell` OR MISMATCHED MODELS)**:
     - Subagents (`architect`, `fast-coder`, `gpu-coder`, `k2-reasoner`, `vision-ocr`) are **NOT** shell commands. **NEVER** pass `@fast-coder`, `@gpu-coder`, `@k2-reasoner`, `@vision-ocr`, or any recipe name to `shell` (`@<name>` is user chat mention syntax, not an executable).
     - Always call the **`delegate` tool** directly with JSON arguments (`source`, `instructions`, `working_dir`).
-    - **NEVER mix recipe `source` with another role's `model`**:
-      * Self-model (`source="architect"` or `source="fast-coder"`): uses **`Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M`** (omit `model` or pass `Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M` — NEVER pass `Qwen3-Coder-30B`).
-      * `source="gpu-coder"`: uses `Qwen3-Coder-30B-A3B-Instruct-GGUF`.
-      * `source="k2-reasoner"`: uses `K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M`.
-      * `source="vision-ocr"`: uses `gemma-4-12B-it-qat`.
+    - **OMIT `model` when calling `delegate(source=...)`** — every recipe already pins its own `goose_model` in `settings:` (`architect` & `fast-coder` → `Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M`, `gpu-coder` → `Qwen3-Coder-30B-A3B-Instruct-GGUF`, `k2-reasoner` → `K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M`, `vision-ocr` → `gemma-4-12B-it-qat`). Never pass `model="Qwen3-Coder-30B-A3B-Instruct-GGUF"` to `source="architect"` or `source="fast-coder"`.
   - **1. FOR `gpu-coder` (CODER) — ZERO-DUMP FILE REFERENCE POLICY**:
     - **NEVER dump plan files or source code when delegating to `gpu-coder`**:
       * Do NOT run `Get-Content` on a plan file before delegating. You authored or already know the plan path (`plans/<refdes>.md`); simply pass the relative path as a reference.

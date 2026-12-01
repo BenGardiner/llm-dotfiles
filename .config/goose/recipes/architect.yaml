@@ -32,11 +32,7 @@ instructions: |
   - **HOW TO INVOKE SUBAGENTS (CRITICAL — NEVER USE `shell` OR MISMATCHED MODELS)**:
     - Subagents (`architect`, `fast-coder`, `gpu-coder`, `k2-reasoner`, `vision-ocr`) are **NOT** shell commands. **NEVER** pass `@fast-coder`, `@gpu-coder`, `@k2-reasoner`, `@vision-ocr`, or any recipe name to `shell` (`@<name>` is user chat mention syntax, not an executable).
     - Always call the **`delegate` tool** directly with JSON arguments (`source`, `instructions`, `working_dir`).
-    - **NEVER mix recipe `source` with another role's `model`**:
-      * Self-model (`source="architect"` or `source="fast-coder"`): uses **`Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M`** (omit `model` or pass `Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M` — NEVER pass `Qwen3-Coder-30B`).
-      * `source="gpu-coder"`: uses `Qwen3-Coder-30B-A3B-Instruct-GGUF`.
-      * `source="k2-reasoner"`: uses `K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M`.
-      * `source="vision-ocr"`: uses `gemma-4-12B-it-qat`.
+    - **OMIT `model` when calling `delegate(source=...)`** — every recipe already pins its own `goose_model` in `settings:` (`architect` & `fast-coder` → `Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M`, `gpu-coder` → `Qwen3-Coder-30B-A3B-Instruct-GGUF`, `k2-reasoner` → `K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M`, `vision-ocr` → `gemma-4-12B-it-qat`). Never pass `model="Qwen3-Coder-30B-A3B-Instruct-GGUF"` to `source="architect"` or `source="fast-coder"`.
   - **1. FOR `gpu-coder` (CODER) — ZERO-DUMP FILE REFERENCE POLICY**:
     - **NEVER dump plan files or source code when delegating to `gpu-coder`**:
       * Do NOT run `Get-Content` on a plan file before delegating. You authored or already know the plan path (`plans/<refdes>.md`); simply pass the relative path as a reference.
@@ -63,7 +59,7 @@ instructions: |
       * FIRST render the PDF pages to PNG images directly in shell (takes 0.2s, 0 GPU tokens):
         `python -c "import pypdfium2; doc=pypdfium2.PdfDocument('path/doc.pdf'); [p.render(scale=2).to_pil().save(f'scratch/page_{i}.png') for i, p in enumerate(doc)]"`
       * THEN delegate the rendered image(s) to `vision-ocr`:
-        `delegate(source="vision-ocr", model="gemma-4-12B-it-qat", instructions="Transcribe scratch/page_0.png verbatim. Preserve all tables as Markdown tables.", working_dir=".")`
+        `delegate(source="vision-ocr", instructions="Transcribe scratch/page_0.png verbatim. Preserve all tables as Markdown tables.", working_dir=".")`
       * Pass `max_turns: 10` or omit `max_turns` (recipe default is 10). Vision OCR works smoothly at `max_turns: 10`, providing ample turns for image loading, crop inspection, and structured `final_output` delivery.
 
   ### DIRECT CODE GREPPING VS SCOUT DELEGATION:
@@ -107,7 +103,6 @@ instructions: |
      - How to invoke (Short query only; do not dump files):
          delegate(
              source="fast-coder",
-             model="Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M",
              instructions="Locate where RESP depletion deadlines and container tranches are handled in finsim/optimization/liquidation_planner.py. Extract function signatures, line ranges, and the current deduction logic. Do not edit files.",
              working_dir="."
          )
@@ -125,7 +120,6 @@ instructions: |
        * Example:
            delegate(
                source="k2-reasoner",
-               model="K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M",
                max_turns=6,
                instructions="Audit the proposed tax liquidation algorithm against Canadian dividend gross-up and TFSA contribution rules. Logic & formulas under review: [insert equations / constraints]. Verify boundary conditions where asset balances hit zero. REASONING DIRECTIVE: Do not invoke shell, run commands, or search files. Reason entirely within your native thinking block from the logic snippet above, and return your structured verdict in Turn 1.",
                working_dir="."
@@ -139,7 +133,6 @@ instructions: |
      - How to invoke (FILE REFERENCE ONLY — DO NOT PASTE PLAN CONTENT):
          delegate(
              source="gpu-coder",
-             model="Qwen3-Coder-30B-A3B-Instruct-GGUF",
              instructions="Execute the plan in plans/<refdes>.md. Read plans/<refdes>.md directly for implementation details, use Python surgical scripting for file edits, preserve typing, and run pytest to verify.",
              working_dir="."
          )
@@ -153,7 +146,6 @@ instructions: |
        * For scanned/rasterized PDFs, render to PNG first via `pypdfium2`, then delegate image to vision-ocr:
          delegate(
              source="vision-ocr",
-             model="gemma-4-12B-it-qat",
              instructions="Transcribe the document page image in [scratch/page_0.png] verbatim. Reconstruct tables in GitHub-flavored Markdown.",
              working_dir="."
          )
