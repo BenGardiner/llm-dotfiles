@@ -106,7 +106,7 @@ For extracted Jinja2 chat templates and instructions on overriding templates in 
 ---
 
 ## Goose Fork & Upstream Compatibility
-This setup runs against the personal Goose fork at [`https://github.com/BenGardiner/goose`](https://github.com/BenGardiner/goose) (`dev` integration branch, 13 atomic PRs rebased on `aaif-goose/goose` `main` covering ancestor hint dedup, `delegate()` model overrides & prompt clarity, fast Tier-0/in-band compaction, local vision/thinking/max_tokens recipe settings, and Windows PowerShell/CRLF/ripgrep developer extension fixes).
+This setup runs against the personal Goose fork at [`https://github.com/BenGardiner/goose`](https://github.com/BenGardiner/goose) (`dev` integration branch, 14 atomic PRs rebased on `aaif-goose/goose` `main` covering ancestor hint dedup, `delegate()` model overrides & prompt clarity, fast Tier-0/in-band compaction, local vision/thinking/max_tokens recipe settings, and Windows PowerShell/CRLF/ripgrep/`NO_COLOR` developer extension fixes).
 
 - For the full PR table and build instructions, see [`../goose/FORK.md`](../goose/FORK.md).
 - For untouched recipe backups that keep full Windows PowerShell/ripgrep/CRLF prompt guardrails when running **stock upstream Goose**, see [`../goose/recipes/upstream-compat/`](../goose/recipes/upstream-compat/).
