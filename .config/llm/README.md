@@ -15,10 +15,14 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
 │   ├── setup_lemonade_options.py     # Bi-directional synchronizer for Lemonade recipe and user_models options
 │   └── check_processes.py            # Guardrail preventing GPU (llama-server) and NPU (flm) bus collisions
 ├── goose/
+│   ├── FORK.md                       # Personal Goose fork (BenGardiner/goose) PR catalog, build guide & upstream fallback
 │   ├── config.yaml.example           # Goose agent profile (fast compaction, token preservation, editor: vim)
 │   ├── recipes/
-│   │   ├── architect.yaml            # 256K planning recipe with proactive compaction threshold (0.55)
-│   │   └── coder.yaml                # 128K focused implementation recipe
+│   │   ├── architect.yaml            # 256K planning recipe (compaction_threshold: 0.55; trimmed for fork PRs #12-#14)
+│   │   ├── coder.yaml                # 128K focused implementation recipe
+│   │   ├── k2-reasoner.yaml          # K2-Horizon MoVA deep reasoning recipe (max_turns: 6)
+│   │   ├── vision-ocr.yaml           # Gemma-4-12B OCR recipe (supports_vision: true, thinking: false, max_tokens: 2048)
+│   │   └── upstream-compat/          # Untouched full-guardrail recipe backups for stock upstream aaif-goose/goose
 │   └── hints/
 │       └── AGENTS.md.template        # Context hint template for agentic project workspaces
 ├── aider/
@@ -98,4 +102,12 @@ For full Hugging Face snapshot commits, GGUF filenames, architectures, payload s
 
 ## Chat Templates & Runtime Overrides
 For extracted Jinja2 chat templates and instructions on overriding templates in `llama-server` or Lemonade, see [`templates/README.md`](templates/README.md).
+
+---
+
+## Goose Fork & Upstream Compatibility
+This setup runs against the personal Goose fork at [`https://github.com/BenGardiner/goose`](https://github.com/BenGardiner/goose) (`dev` integration branch, 12 atomic PRs rebased on `aaif-goose/goose` `main` covering ancestor hint dedup, `delegate()` model overrides, fast Tier-0/in-band compaction, local vision/thinking/max_tokens recipe settings, and Windows PowerShell/CRLF/ripgrep developer extension fixes).
+
+- For the full PR table and build instructions, see [`../goose/FORK.md`](../goose/FORK.md).
+- For untouched recipe backups that keep full Windows PowerShell/ripgrep/CRLF prompt guardrails when running **stock upstream Goose**, see [`../goose/recipes/upstream-compat/`](../goose/recipes/upstream-compat/).
 

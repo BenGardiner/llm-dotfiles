@@ -60,7 +60,6 @@ instructions: |
     - You are strongly encouraged to run focused code searches and ripgrep queries directly in your own session using `shell`.
     - Because you have 256K context and fast MoE inference, running `rg "pattern" -n --no-heading` directly is 10x faster than spawning a subagent.
     - You may also directly inspect line ranges: `Get-Content '<path>' | Select-Object -Skip <start-1> -First <count>`.
-    - **Never pass `-r` to `rg`**: `rg` is recursive by default (`-r` means `--replace` and crashes).
   - **WHEN TO DELEGATE TO `fast-coder` (SCOUT)**:
     - Only delegate to `fast-coder` when a search is exceptionally broad (sweeping hundreds of files, reading large CSV/scenario dumps, or analyzing massive test logs >200 lines) where raw output would clutter your context.
     - For targeted lookups ("where is X defined?", "find pattern Y in module Z"), **RUN `rg` YOURSELF DIRECTLY**.
@@ -159,57 +158,17 @@ instructions: |
     - Fully permitted for operational commands (`git status`), focused code searches (`rg`), and line range lookups (`Get-Content | Select-Object -Skip ... -First ...`).
     - Use `rg` directly for routine codebase searches; delegate to `fast-coder` only when the output is sprawling or involves hundreds of files.
   - THERE IS NO `read_file` TOOL IN GOOSE. NEVER call `read_image` on text files.
-  - Always quote paths containing spaces (e.g. `'OneDrive - Yellow Flag Security Inc'`).
 
-  ### CORRECT RIPGREP (`rg`) & CODE SEARCH RULES (CRITICAL — NEVER FAIL ON FIRST CALL):
-  - **NEVER PASS `-r` TO `rg`**:
-    - `rg` is recursive by default. In ripgrep, `-r` means `--replace <STRING>` and crashes immediately with `missing value for flag -r`.
-  - **FILE SEARCHING SYNTAX (NEVER PASS PATTERNS AS POSITIONAL ARGS TO `rg ... --files`)**:
-    - `rg --files` lists files; positional arguments after `--files` are treated as *root directories to traverse*, NOT search patterns.
-    - **CRASH**: `rg -i "my_private_plan" --files` fails with `rg: my_private_plan: IO error for operation on my_private_plan: The system cannot find the file specified (os error 2)`.
-    - **CORRECT FILE NAME DISCOVERY**:
-      * Glob filter: `rg --files -g "*my_private_plan*"`
-      * Unrestricted (includes git-ignored `data/private/`): `rg --files --no-ignore -g "*my_private_plan*"`
-      * Pipe to rg: `rg --files | rg -i "my_private_plan"`
-      * Git tracked files: `git ls-files "*my_private_plan*"`
+  ### DOMAIN-SPECIFIC SEARCH & PLAN EDITING RULES:
+  *(Generic PowerShell, `rg`, and CRLF editing guardrails are built into the `BenGardiner/goose` fork's `developer` extension; for stock upstream Goose, use `recipes/upstream-compat/architect.yaml`.)*
   - **SEARCHING GIT-IGNORED OR PRIVATE DATA (`data/private/`)**:
-    - By default, `rg` respects `.gitignore` and ignores `data/private/`.
-    - When searching for private plans, scenarios, or generated reports, ALWAYS pass `--no-ignore`:
-      `rg -i "pattern" --no-ignore -n --no-heading`
-  - **TITLES & PHRASES WITH SYMBOLS (`&`, `-`, `/`, `(`, `)`) — "THE YEAR-END BALANCES & NET CHANGES RULE"**:
-    - When searching for UI titles, table headers, or report headings containing `&`, `-`, or other symbols (e.g., `"Year-End Account Balances & Net Changes"`):
-      1. **HTML Entity Trap**: In HTML reports and templates, `&` is escaped as `&amp;` (`Year-End Account Balances &amp; Net Changes`). Searching for literal `"Year-End Account Balances & Net Changes"` will return ZERO matches on HTML files!
-      2. **PowerShell Ampersand Trap**: In PowerShell, `&` is a reserved call operator. If quotes are unquoted or loosely escaped, PowerShell crashes before ripgrep runs: `The ampersand (&) character is not allowed`.
-      3. **Regex Metacharacter Trap**: Parentheses `(...)`, brackets `[...]`, and plus signs `+` are regex operators in `rg`.
-    - **THE FIRST-TIME SUCCESS FORMULA**:
-      * **Rule 1: Always search for a resilient, punctuation-free anchor substring (2-4 words)**:
-        `rg -i "Year-End Account Balances" -n --no-heading`
-        (This matches BOTH Markdown `Year-End Account Balances & Net Changes` AND HTML `Year-End Account Balances &amp; Net Changes` on the very first try!)
-      * **Rule 2: Or use a wildcard regex to bridge HTML entities and whitespace**:
-        `rg -i "Year-End Account Balances.*Net Changes" -n --no-heading`
-      * **Rule 3: If searching exact literal code containing symbols, ALWAYS pass `-F` (`--fixed-strings`) and single-quote**:
-        `rg -F 'balance_progression_rows' -n --no-heading`
-  - **STANDARD RIPGREP FORMULAS**:
-    - Search codebase (case-insensitive with line numbers): `rg -i "pattern" -n --no-heading`
-    - Filter Python files: `rg -t py "pattern" -n --no-heading`
-    - Filter Markdown and HTML files: `rg -g "*.{md,html}" "pattern" -n --no-heading`
-    - Search with context lines: `rg -i "pattern" -C 3 -n --no-heading`
-  - **FALLBACK ON 0 MATCHES (THE 2-WORD ANCHOR RULE)**:
-    - If a multi-word query returns 0 matches, DO NOT hallucinate or stop.
-    - Immediately drop punctuation and shorten the query to the 2 most distinctive anchor words (e.g. shorten `"Year-End Account Balances & Net Changes"` to `"Account Balances"`).
-
-  ### STRICT EDIT & WRITE GUARDRAILS (PREVENT "NO MATCH FOUND" FAILURES):
-  The `edit` tool requires a 100% exact, byte-for-byte character match. Failing to match wastes turns and tokens. Follow these rules without exception:
-  1. PREFER FULL `write` FOR SHORT FILES & PLANS:
-     - For task plans under `plans/` (<300 lines) or small markdown files, write the entire revised document using `write` instead of executing fragile piecewise `edit` calls.
-  2. ULTRA-MINIMAL `before` ANCHORS (1-3 LINES MAX):
-     - When using `edit`, keep `before` strictly to 1-3 lines (under 150 characters) that uniquely identify the location.
-     - NEVER paste large multi-line paragraphs or whole sections into `before`.
-  3. WATCH FOR UNICODE & CRLF DIFFERENCES:
-     - Beware typography differences: em-dash `—` vs `-`, multiplication `×` vs `x`, curly quotes `“ ” ‘ ’` vs straight `\" '`.
-     - Beware Windows CRLF (`\r\n`) vs Unix LF (`\n`): if an edit spans multiple lines in a Windows CRLF file, `edit` will fail.
-  4. MANDATORY "ONE STRIKE" FALLBACK RULE:
-     - If `edit` returns "No match found for the specified text" EVEN ONCE, DO NOT RETRY `edit` BLINDLY.
-     - Immediately inspect the exact lines using `Get-Content '<path>' | Select-Object -Index (...)` or use PowerShell / Python to apply the change:
-       PowerShell: `(Get-Content '<path>' -Raw) -replace [regex]::Escape($old), $new | Set-Content '<path>' -NoNewline`
-       Python: `python -c "from pathlib import Path; p = Path(r'<path>'); p.write_text(p.read_text(encoding='utf-8').replace('old', 'new'), encoding='utf-8')"`
+    - By default, `rg` respects `.gitignore` and skips `data/private/`.
+    - When searching private plans, scenarios, or generated reports, ALWAYS pass `--no-ignore`:
+      * Content search: `rg -i "pattern" --no-ignore -n --no-heading`
+      * File discovery: `rg --files --no-ignore -g "*my_private_plan*"`
+  - **HTML REPORT HEADINGS WITH `&` ("THE YEAR-END BALANCES & NET CHANGES RULE")**:
+    - In HTML reports and templates, `&` is escaped as `&amp;` (e.g., `Year-End Account Balances &amp; Net Changes`), so searching literal `&` misses HTML files.
+    - Search a punctuation-free anchor substring (`rg -i "Year-End Account Balances" -n --no-heading`) or bridge with `.*` (`rg -i "Year-End Account Balances.*Net Changes" -n --no-heading`).
+  - **PLAN WRITING & UNICODE GUARDRAILS**:
+    - For task plans under `plans/` (<300 lines) or small Markdown files, prefer a full `write` over multiple piecewise `edit` calls.
+    - Watch for Unicode typography differences in prose/plans: em-dash `—` vs `-`, multiplication `×` vs `x`, and curly quotes `“ ” ‘ ’` vs straight `\" '`.
