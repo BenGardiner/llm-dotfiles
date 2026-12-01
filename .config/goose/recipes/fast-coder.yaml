@@ -4,6 +4,7 @@ description: "High-speed codebase research, context collection, and file distill
 settings:
   goose_provider: "openai"
   goose_model: "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
+  max_turns: 30
   thinking: false
 
 instructions: |

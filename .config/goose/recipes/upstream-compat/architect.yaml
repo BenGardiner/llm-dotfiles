@@ -54,6 +54,7 @@ instructions: |
       * Always specify `max_turns: 6` when calling `delegate(source="k2-reasoner", max_turns=6, ...)`.
   - **3. FOR `fast-coder` (SCOUT) — FOCUSED QUERY POLICY**:
     - Pass a concise query ("Locate where X is defined and extract lines Y to Z"). Do not dump files.
+    - Omit `max_turns` when delegating to `fast-coder` (its recipe defaults to `max_turns: 30`); do NOT cap it to 10 turns.
   - **4. FOR `vision-ocr` (DOCUMENT OCR & VISION) — IMAGE & SCANNED PDF POLICY**:
     - **You do NOT have `read_image` enabled in `goose-arch`** (to keep context clean and avoid hallucinated image calls on source code).
     - **For selectable digital PDFs**, always extract text directly in shell first (0 GPU tokens):
