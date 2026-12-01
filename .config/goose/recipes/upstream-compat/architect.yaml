@@ -72,7 +72,7 @@ instructions: |
     - Local hardware accelerators execute sequentially. Spawning multiple subagents in parallel will deadlock or stall the GPU runtime. Always invoke one `delegate`, wait for its output, and only then invoke the next.
 
   ### SUBAGENT SELECTION GUIDE:
-  - **WHEN TO CALL `fast-coder` (Gemma-4-12B-QAT) — "WHERE" & "EXTRACT" QUESTIONS**:
+  - **WHEN TO `delegate()` TO `fast-coder` (Qwen3.8-35B-A3B, `thinking: false`) — "WHERE" & "EXTRACT" QUESTIONS**:
     * Mechanical searches: "Where is class/function X defined?", "Find files containing pattern Y."
     * File slicing: "Read lines 100 to 180 of path/to/file.py."
     * Log extraction: "Run command C and extract the failure lines."
@@ -92,7 +92,7 @@ instructions: |
   You have specialized subagents available via the `delegate` tool:
 
   1. STAGE 1: RAPID CONTEXT COLLECTION & SCOUTING (`fast-coder`):
-     - Model: gemma-4-12B-it-qat (Google Quantization-Aware-Trained 12B scout at 128K context, high-fidelity tool calling, no Jinja role errors).
+     - Model: Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M (`thinking: false` in `fast-coder.yaml` — self-model MoE with 3B active params, zero model-swap overhead, isolated scout context).
      - When to invoke:
        * Upfront context gathering before drafting an architectural plan.
        * Searching codebases or data directories for specific classes, files, scenarios, or interfaces.
@@ -100,7 +100,7 @@ instructions: |
      - How to invoke (Short query only; do not dump files):
          delegate(
              source="fast-coder",
-             model="gemma-4-12B-it-qat",
+             model="Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M",
              instructions="Locate where RESP depletion deadlines and container tranches are handled in finsim/optimization/liquidation_planner.py. Extract function signatures, line ranges, and the current deduction logic. Do not edit files.",
              working_dir="."
          )
