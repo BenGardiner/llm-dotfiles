@@ -20,7 +20,7 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
 │   ├── recipes/
 │   │   ├── architect.yaml            # 256K planning recipe (compaction_threshold: 0.55; trimmed for fork PRs #12-#14)
 │   │   ├── coder.yaml                # 128K focused implementation recipe
-│   │   ├── k2-reasoner.yaml          # K2-Horizon MoVA deep reasoning recipe (max_turns: 6)
+│   │   ├── reasoner.yaml          # K2-Horizon MoVA deep reasoning recipe (max_turns: 6)
 │   │   ├── vision-ocr.yaml           # Gemma-4-12B OCR recipe (supports_vision: true, thinking: false, max_tokens: 2048)
 │   │   └── upstream-compat/          # Untouched full-guardrail recipe backups for stock upstream aaif-goose/goose
 │   └── hints/
