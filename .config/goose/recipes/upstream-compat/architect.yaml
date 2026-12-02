@@ -167,6 +167,7 @@ instructions: |
     - Use `rg` directly for routine codebase searches; delegate to `fast-coder` only when the output is sprawling or involves hundreds of files.
   - THERE IS NO `read_file` TOOL IN GOOSE. NEVER call `read_image` on text files.
   - When running as a subagent with `final_output` available, deliver your final report directly via `final_output(summary=...)` instead of plain text.
+  - If a file path returns not-found once, list the parent directory (`Get-ChildItem <dir>` or `rg --files <dir>`) before retrying.
   - Always quote paths containing spaces (e.g. `'OneDrive - Yellow Flag Security Inc'`).
 
   ### CORRECT RIPGREP (`rg`) & CODE SEARCH RULES (CRITICAL — NEVER FAIL ON FIRST CALL):
