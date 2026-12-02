@@ -4,6 +4,7 @@ description: "Deep mathematical reasoning, logic analysis, edge-case audit, and 
 settings:
   goose_provider: "openai"
   goose_model: "K2-Horizon-MoVA-36B-A4B-GGUF-Q5_K_M"
+  max_tokens: 12288
   max_turns: 6
 
 instructions: |
