@@ -37,7 +37,8 @@ Managed via `vcsh` as a modular topic dotfile repository with target paths roote
     │   ├── compaction-architecture.md# Tier-0 tool masking, token-0 KV cache preservation & cache warming
     │   ├── benchmarking-playbook.md  # Empirical testing procedures for tok/s, TTFT, and cache reuse
     │   ├── pinned-models.md          # Pinned GGUF models, commit SHAs, security audits & Lemonade pinning
-    │   └── powershell-execution-guardrails.md # First-try command execution rules & empirical failure taxonomy
+    │   ├── powershell-execution-guardrails.md # First-try command execution rules & empirical failure taxonomy
+    │   └── goose-ops-and-tuning.md   # Live session forensics, KV-slot tuning, binary deploy & fork PR workflow
     ├── templates/
     │   ├── README.md                 # Chat template catalog, override guide, and customization recipes
     │   └── *.jinja                   # 15 extracted, pristine Jinja2 chat templates for drop-in overrides
