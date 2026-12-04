@@ -12,15 +12,12 @@ extensions:
       - tree
   - type: platform
     name: summon
-  - type: platform
-    name: analyze
-  - type: platform
-    name: tom
 
 settings:
   goose_provider: "openai"
   goose_model: "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
   compaction_threshold: 0.55
+  max_turns: 45
 
 instructions: |
   You are an expert Principal Software Architect driven by the Qwen3.8-35B architecture.
