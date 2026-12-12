@@ -17,13 +17,7 @@
     "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
     "merge_args": true
   },
-  "Gemma-4-E2B-it-GGUF": {
-    "ctx_size": 131072,
-    "llamacpp_backend": "rocm",
-    "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
-    "merge_args": true
-  },
-  "builtin.Ministral-3-3B-Instruct-2512-GGUF": {
+    "builtin.Ministral-3-3B-Instruct-2512-GGUF": {
     "ctx_size": 131072,
     "llamacpp_backend": "rocm",
     "llamacpp_args": "--n-gpu-layers 99 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1",
