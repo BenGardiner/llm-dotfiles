@@ -3,7 +3,7 @@ title: "Fast Coder & Script Author"
 description: "Fast focused coding, small scratch scripts, surgical patches, and CLI/test execution using Qwen3.8-35B-A3B (thinking enabled, zero model-swap)."
 settings:
   goose_provider: "openai"
-  goose_model: "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
+  goose_model: "Qwen4-35B-A3B-GGUF-UD-Q5_K_M"
   max_turns: 30
   thinking: true
 
