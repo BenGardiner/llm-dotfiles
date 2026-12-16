@@ -3,6 +3,7 @@
 # Rationale: Locked strictly to 128K context and 1 parallel slot to prevent llama-server.exe
 # KV cache allocation crashes (exit code 1). Optimized for high-throughput code editing.
 
+title: "Focused Implementation Coder (Qwen3-Coder-30B)"
 description: "Focused Code Implementation Specialist with 128K context"
 provider: openai
 model: Qwen3-Coder-30B-A3B-Instruct-GGUF
