@@ -18,6 +18,7 @@ GOOSE_AUTO_COMPACT_THRESHOLD: 0.80          # Fallback threshold (80% of context
 # Editor Configuration
 # Configures vim for Ctrl+G / interactive editing across tools
 GOOSE_PROMPT_EDITOR: vim
+GOOSE_PROMPT_EDITOR_ALWAYS: false
 EDITOR: vim
 VISUAL: vim
 
