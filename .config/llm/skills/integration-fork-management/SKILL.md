@@ -29,7 +29,16 @@ report, and a rehearsed pull request.
 
 - **One stand-in PR per change**, from the feature branch into the
   integration branch. The stand-in PR is a rehearsal of the future
-  upstream PR, not a submission.
+  upstream PR, not a submission. **A correction or tuning of a
+  change that is still in flight updates that change's PR**: the
+  fixup commits go on the same branch, the PR's record is updated,
+  and the integration branch is re-merged under the same PR
+  number — it does not get a new PR. (Owner ruling, 2026-12-17:
+  the Dim/Medium tuning of the Synthwave brightness fix was
+  landed as PR #48 when it should have updated PR #47; the pair
+  is recorded as one change, #48 folded under #47.) A genuinely
+  new change — including a later fix to a settled feature —
+  still gets its own PR on the line's home branch.
 
 - **One issue per upstream submission**, entered on the fork. The
   issue body is the upstream report text (summary, reproduction,
@@ -37,8 +46,9 @@ report, and a rehearsed pull request.
 
 - **The integration branch (`dev`) is a product, not an archive.**
   It is **(re)created from `main`** by merging the feature branches
-  with **exactly one merge commit per PR, in PR order** — no
-  fast-forward, no squash. A feature enters `dev` only through its
+  with **exactly one merge commit per PR, in PR order** — plus any
+  amendment merges recorded under a PR that was updated in flight —
+  no fast-forward, no squash. A feature enters `dev` only through its
   stand-in PR's merge, so `dev` is always replayable as
   `main` + the PR list, and every file in its tree is attributable
   to the branch and merge that carried it.
@@ -57,10 +67,14 @@ report, and a rehearsed pull request.
 
 - **Maintenance goes on the branch that introduced the feature.**
   A fix for a failing feature is committed to that feature's home
-  branch and lands as a new stand-in PR from it — never a fresh
-  single-purpose branch, and never mixed into another feature's
-  branch. (Precedent: the telemetry line's fixes all landed on
-  its own branch — PRs #9, #13, #14, #15, and #46.)
+  branch — never a fresh single-purpose branch, and never mixed
+  into another feature's branch. Whether it opens a new stand-in
+  PR or updates an existing one follows the in-flight rule above:
+  a correction to a change still in flight updates that change's
+  PR (PR #48 should have updated PR #47); a fix to a settled
+  feature lands as a new stand-in PR from the home branch.
+  (Precedent: the telemetry line's fixes all landed on its own
+  branch — PRs #9, #13, #14, #15, and #46.)
 
 - **Fork-only extras stay fork-only.** A change the owner marks
   fork-only (the Synthwave modes are the standing example) is never
