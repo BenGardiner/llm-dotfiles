@@ -1,25 +1,21 @@
 version: 1.0.0
 title: "Fast Coder & Script Author"
-description: "Fast focused coding, small scratch scripts, surgical patches, and CLI/test execution using Qwen3.8-35B-A3B (thinking enabled, zero model-swap)."
+description: "Fast focused coding, small scratch scripts, surgical patches, and CLI/test execution using Qwen4-35B-A3B (thinking disabled, zero model-swap)."
 settings:
   goose_provider: "openai"
-  # INTERIM PIN (2026-12-17): reverted to Qwen3.8-Distill (3-10s turns) while the
-  # Qwen4 thinking-off path is smoke-verified after goose restart. Re-pin to
-  # `Qwen4-35B-A3B-GGUF-UD-Q5_K_M` with `thinking: false` once the
-  # GOOSE-FASTCODER-QWEN4-SMOKE plan passes: dev commit dd2566c18 (PR #10) maps
-  # `thinking: false` -> ThinkingEffort::Off -> chat_template_kwargs.
-  # enable_thinking=false + reasoning_effort="none" for Lemonade, which is in
-  # the deployed goose.exe (built 2026-12-04).
-  goose_model: "Qwen3.8-35B-A3B-Distill-GGUF-Q5_K_M"
+  goose_model: "Qwen4-35B-A3B-GGUF-UD-Q5_K_M"
   max_turns: 30
   # Qwen4 (full reasoning model) writes 7-22K chars of thinking per session with
   # thinking: true, dominating wall time (45-95s turns vs 3-10s on the old
   # Qwen3.8-Distill pin). Disabled for fast coding tasks; the PRIME DIRECTIVE
-  # below already forces inspect-before-code.
+  # below already forces inspect-before-code. Deployed goose.exe (built 2026-12-04
+  # from dev) maps this to ThinkingEffort::Off -> chat_template_kwargs.
+  # enable_thinking=false + reasoning_effort="none" for Lemonade (dev commits
+  # dd2566c18 / 80ec4b895 / 1b48a2796).
   # FALLBACK: if task quality regresses without thinking, re-enable
   # `thinking: true` and instead add this line to the instructions block:
   #   "Reason in at most 3 sentences per turn; never restate the plan."
-  thinking: true
+  thinking: false
 
 instructions: |
   You are a fast, focused implementation engineer assisting an architect AI.
