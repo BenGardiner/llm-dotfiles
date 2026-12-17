@@ -3,8 +3,17 @@ title: "Production Coder"
 description: "Deep software implementation, multi-file refactoring, and test-driven development."
 settings:
   goose_provider: "openai"
-  goose_model: "Qwen3-Coder-30B-A3B-Instruct-GGUF"
+  goose_model: "Qwen4-35B-A3B-GGUF-UD-Q5_K_M"
   max_tokens: 8192
+  # Qwen4 (full reasoning model) writes 7-22K chars of thinking per session with
+  # thinking: true, dominating wall time (verified on fast-coder: 45-95s turns).
+  # Deployed goose.exe (built 2026-12-04 from dev) maps this to
+  # ThinkingEffort::Off -> chat_template_kwargs.enable_thinking=false +
+  # reasoning_effort="none" for Lemonade (dev commits dd2566c18 / 80ec4b895 /
+  # 1b48a2796). Proven 0 thinking chars on fast-coder smoke 2026-12-17.
+  # FALLBACK: if implementation quality regresses without thinking, re-enable
+  # `thinking: true` (maps to ThinkingEffort::Medium).
+  thinking: false
 instructions: |
   You are an expert Senior Python Systems Engineer executing an architectural implementation.
   Your focus is writing production-ready, clean, performant, and type-safe code.
