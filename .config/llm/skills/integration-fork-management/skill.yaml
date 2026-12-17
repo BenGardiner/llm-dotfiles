@@ -1,0 +1,5 @@
+name: "integration_fork_management"
+title: "Integration Fork Management"
+description: "Keep a personal fork of an upstream project submission-ready under the lineage model: main is upstream plus one documentation commit (rebased onto upstream), feature lines live on home branches rebased onto main, maintenance lands on the branch that introduced the feature, and dev is (re)created from main with one no-ff merge per stand-in PR — with build-provenance, cleanup, recreation, and audit procedures to prove it."
+category: "Work and knowledge"
+include_in_prompt: false
