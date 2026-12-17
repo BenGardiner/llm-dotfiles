@@ -1,11 +1,18 @@
 version: 1.0.0
 title: "Fast Coder & Script Author"
-description: "Fast focused coding, small scratch scripts, surgical patches, and CLI/test execution using Qwen3.8-35B-A3B (thinking enabled, zero model-swap)."
+description: "Fast focused coding, small scratch scripts, surgical patches, and CLI/test execution using Qwen4-35B-A3B (thinking disabled, zero model-swap)."
 settings:
   goose_provider: "openai"
   goose_model: "Qwen4-35B-A3B-GGUF-UD-Q5_K_M"
   max_turns: 30
-  thinking: true
+  # Qwen4 (full reasoning model) writes 7-22K chars of thinking per session with
+  # thinking: true, dominating wall time (45-95s turns vs 3-10s on the old
+  # Qwen3.8-Distill pin). Disabled for fast coding tasks; the PRIME DIRECTIVE
+  # below already forces inspect-before-code.
+  # FALLBACK: if task quality regresses without thinking, re-enable
+  # `thinking: true` and instead add this line to the instructions block:
+  #   "Reason in at most 3 sentences per turn; never restate the plan."
+  thinking: false
 
 instructions: |
   You are a fast, focused implementation engineer assisting an architect AI.
