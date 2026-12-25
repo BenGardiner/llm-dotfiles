@@ -1,4 +1,9 @@
 oh-my-posh init --config 'onehalf.minimal' pwsh | Invoke-Expression
+
+. "$HOME\.local\bin\vcsh.ps1"
+
+# Local LLM environment (llm-dotfiles)
+. "$HOME\.config\llm\shell\llm_env.ps1"
 Set-Alias vi vim
 
 #region Goose Local LLM Aliases
